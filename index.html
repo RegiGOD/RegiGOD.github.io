@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IA ideal</title>
+
+  <style>
+    :root{
+      --vino:#6F1D1B;
+      --white:#ffffff;
+      --gris:#f5f5f5;
+      --gris2:#e0e0e0;
+      font-family: Arial, sans-serif;
+    }
+    body{
+      margin:0;
+      background:var(--vino);
+      color:var(--white);
+      padding:20px;
+    }
+    .container{
+      max-width: 1000px;
+      margin:auto;
+      background:white;
+      color:black;
+      border-radius:10px;
+      padding:20px;
+    }
+    header{
+      background:var(--vino);
+      color:white;
+      padding:18px;
+      font-size:28px;
+      font-weight:bold;
+      text-align:center;
+      border-radius:10px;
+      margin-bottom:20px;
+    }
+    h2{margin-top:0;}
+    label.need{
+      background: var(--gris);
+      padding:10px;
+      border-radius:8px;
+      margin-bottom:8px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    textarea{
+      width:100%;
+      padding:10px;
+      border:1px solid var(--gris2);
+      border-radius:8px;
+      resize:vertical;
+      min-height:80px;
+    }
+    button{
+      padding:10px 16px;
+      border:0;
+      cursor:pointer;
+      border-radius:8px;
+      font-weight:bold;
+    }
+    .btn-main{background:var(--vino);color:white;}
+    .btn-secondary{background:#ddd;}
+    .card{
+      background: var(--gris);
+      padding:12px;
+      border-radius:8px;
+      margin-bottom:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>IA ideal</header>
+
+    <h2>Necesidades</h2>
+
+    <div id="needsList">
+      <label class="need"><input type="checkbox" data-cat="textos"> Lenguaje y Escritura</label>
+      <label class="need"><input type="checkbox" data-cat="investigacion"> Investigación</label>
+      <label class="need"><input type="checkbox" data-cat="presentaciones"> Proyectos y Presentaciones</label>
+      <label class="need"><input type="checkbox" data-cat="programacion"> Programación</label>
+      <label class="need"><input type="checkbox" data-cat="llms"> Modelos de Lenguaje (LLMs)</label>
+      <label class="need"><input type="checkbox" data-cat="imagenes"> Imágenes y Arte</label>
+      <label class="need"><input type="checkbox" data-cat="audio"> Audio y Voz</label>
+      <label class="need"><input type="checkbox" data-cat="video"> Video</label>
+      <label class="need"><input type="checkbox" data-cat="educacion"> Educación y Aprendizaje</label>
+      <label class="need"><input type="checkbox" data-cat="prod"> Productividad</label>
+      <label class="need"><input type="checkbox" data-cat="mate"> Matemáticas y Ciencia</label>
+    </div>
+
+    <h3>O escribe una necesidad personalizada</h3>
+    <textarea id="customNeed" placeholder="Describe aquí la necesidad..."></textarea>
+
+    <br><br>
+    <button class="btn-main" onclick="recomendar()">Recomendar IA</button>
+    <button class="btn-secondary" onclick="limpiar()">Limpiar</button>
+
+    <h2>IA recomendadas</h2>
+    <div id="resultsArea">No hay recomendaciones aún.</div>
+  </div>
+
+<script>
+  const IAs = {
+
+    textos: [
+      {name:"ChatGPT", link:"https://chat.openai.com", desc:"Excelente para textos, tareas y explicaciones."},
+      {name:"Claude", link:"https://claude.ai", desc:"Muy claro para escribir y analizar textos."},
+      {name:"Gemini", link:"https://gemini.google.com", desc:"Bueno para redacción, análisis y resúmenes."},
+      {name:"Perplexity", link:"https://www.perplexity.ai", desc:"Consulta información con fuentes reales."},
+      {name:"QuillBot", link:"https://quillbot.com", desc:"Paráfrasis de textos."},
+      {name:"Grammarly", link:"https://grammarly.com", desc:"Corrección avanzada de redacción."},
+      {name:"Writer AI", link:"https://writer.com", desc:"Texto profesional y marketing."},
+      {name:"Smodin", link:"https://smodin.io", desc:"Creador de tareas y ensayos."},
+      {name:"Jenni AI", link:"https://jenni.ai", desc:"Escritura académica avanzada."}
+    ],
+
+    investigacion: [
+      {name:"Perplexity", link:"https://www.perplexity.ai", desc:"Búsqueda rápida con fuentes verificadas."},
+      {name:"ChatGPT", link:"https://chat.openai.com", desc:"Explicaciones profundas."},
+      {name:"Gemini", link:"https://gemini.google.com", desc:"Recopilación organizada de datos."},
+      {name:"Elicit AI", link:"https://elicit.com", desc:"Investigación científica automatizada."},
+      {name:"ResearchRabbit", link:"https://researchrabbitapp.com", desc:"Mapas de papers."},
+      {name:"Semantic Scholar AI", link:"https://www.semanticscholar.org", desc:"Búsqueda académica."}
+    ],
+
+    presentaciones: [
+      {name:"Canva Magic Design", link:"https://canva.com", desc:"Presentaciones automáticas."},
+      {name:"Gamma", link:"https://gamma.app", desc:"Presentaciones inteligentes."},
+      {name:"Tome", link:"https://tome.app", desc:"Diapositivas generadas por IA."},
+      {name:"Beautiful AI", link:"https://www.beautiful.ai", desc:"Presentaciones profesionales."}
+    ],
+
+    programacion: [
+      {name:"GitHub Copilot", link:"https://github.com/features/copilot", desc:"Completa código automáticamente."},
+      {name:"Cursor AI", link:"https://cursor.sh", desc:"El mejor IDE con IA integrada."},
+      {name:"Codeium", link:"https://codeium.com", desc:"Autocompletado gratuito."},
+      {name:"Replit Ghostwriter", link:"https://replit.com", desc:"Asistente de programación."},
+      {name:"Blackbox AI", link:"https://www.blackbox.ai", desc:"Busca código y soluciones."},
+      {name:"Phind", link:"https://www.phind.com", desc:"Buscador para programadores."}
+    ],
+
+    llms: [
+      {name:"ChatGPT", link:"https://chat.openai.com", desc:"IA general muy completa."},
+      {name:"Claude", link:"https://claude.ai", desc:"Muy fuerte en razonamiento."},
+      {name:"Gemini", link:"https://gemini.google.com", desc:"Análisis profundo."},
+      {name:"DeepSeek", link:"https://www.deepseek.com", desc:"Especialista en matemáticas y lógica."},
+      {name:"LLaMA", link:"https://ai.meta.com/llama", desc:"Modelo abierto poderoso."}
+    ],
+
+    imagenes: [
+      {name:"Midjourney", link:"https://midjourney.com", desc:"Arte detallado y creativo."},
+      {name:"DALL·E", link:"https://openai.com/dall-e", desc:"Generación de imágenes desde texto."},
+      {name:"Ideogram", link:"https://ideogram.ai", desc:"Texto dentro de imágenes."},
+      {name:"Firefly", link:"https://firefly.adobe.com", desc:"Arte y diseño profesional."},
+      {name:"Lexica", link:"https://lexica.art", desc:"Buscador y generador de imágenes."},
+      {name:"Stable Diffusion", link:"https://stability.ai", desc:"IA de arte personalizable."}
+    ],
+
+    audio: [
+      {name:"ElevenLabs", link:"https://elevenlabs.io", desc:"Voces ultra realistas."},
+      {name:"Whisper", link:"https://openai.com/research/whisper", desc:"Transcripción precisa."},
+      {name:"Voicemod AI", link:"https://voicemod.net", desc:"Modificación de voz."},
+      {name:"PlayHT", link:"https://play.ht", desc:"Generación de voz humana."},
+      {name:"Descript", link:"https://www.descript.com", desc:"Edición de audio inteligente."}
+    ],
+
+    video: [
+      {name:"Runway Gen-2", link:"https://runwayml.com", desc:"Videos generados por IA."},
+      {name:"Pika Labs", link:"https://pika.art", desc:"Videos rápidos y creativos."},
+      {name:"Luma AI", link:"https://lumalabs.ai", desc:"Modelos 3D y video."},
+      {name:"Synthesia", link:"https://synthesia.io", desc:"Videos con avatares IA."},
+      {name:"HeyGen", link:"https://heygen.com", desc:"Doblaje y avatares IA."}
+    ],
+
+    educacion: [
+      {name:"Khanmigo", link:"https://www.khanacademy.org/khan-labs", desc:"Tutor escolar inteligente."},
+      {name:"Socratic", link:"https://socratic.org", desc:"Resuelve tareas paso a paso."},
+      {name:"NotebookLM", link:"https://notebooklm.google", desc:"Estudia tus documentos con IA."},
+      {name:"ExplainLikeImFive AI", link:"https://play.google.com", desc:"Explicaciones sencillas."}
+    ],
+
+    prod: [
+      {name:"Notion AI", link:"https://notion.so", desc:"Organización y escritura."},
+      {name:"Taskade AI", link:"https://taskade.com", desc:"Trabajo en equipo."},
+      {name:"ClickUp AI", link:"https://clickup.com", desc:"Productividad avanzada."},
+      {name:"Motion AI", link:"https://usemotion.com", desc:"Agenda inteligente."},
+      {name:"Zapier AI", link:"https://zapier.com/ai", desc:"Automatizaciones."}
+    ],
+
+    mate: [
+      {name:"Wolfram Alpha", link:"https://www.wolframalpha.com", desc:"Matemáticas exactas."},
+      {name:"Mathway", link:"https://www.mathway.com", desc:"Resolución paso a paso."},
+      {name:"Symbolab", link:"https://symbolab.com", desc:"Álgebra avanzada."},
+      {name:"DeepSeek Math", link:"https://www.deepseek.com", desc:"Especialista en cálculo y álgebra."}
+    ]
+
+  };
+
+  function recomendar(){
+    let texto = document.getElementById("customNeed").value.toLowerCase();
+    let checks = document.querySelectorAll("input[type='checkbox']");
+    let results = {};
+
+    checks.forEach(ch=>{
+      if(ch.checked){
+        let cat = ch.dataset.cat;
+        IAs[cat].forEach(ia=> results[ia.name] = ia);
+      }
+    });
+
+    if(texto.match(/escrib|ensayo|tarea|texto|paraf/)) IAs.textos.forEach(i=>results[i.name]=i);
+    if(texto.match(/investig|buscar|info|fuente|datos/)) IAs.investigacion.forEach(i=>results[i.name]=i);
+    if(texto.match(/present|diapo|diseñ/)) IAs.presentaciones.forEach(i=>results[i.name]=i);
+    if(texto.match(/program|codigo|error/)) IAs.programacion.forEach(i=>results[i.name]=i);
+    if(texto.match(/imagen|foto|arte/)) IAs.imagenes.forEach(i=>results[i.name]=i);
+    if(texto.match(/audio|voz|hablar/)) IAs.audio.forEach(i=>results[i.name]=i);
+    if(texto.match(/video|editar/)) IAs.video.forEach(i=>results[i.name]=i);
+    if(texto.match(/estudi|aprender|explicar/)) IAs.educacion.forEach(i=>results[i.name]=i);
+    if(texto.match(/agenda|productiv/)) IAs.prod.forEach(i=>results[i.name]=i);
+    if(texto.match(/mate|calculo|algebra/)) IAs.mate.forEach(i=>results[i.name]=i);
+
+    const out = Object.values(results);
+    let html = "";
+
+    if(out.length === 0){
+      html = "No se encontraron coincidencias.";
+    } else {
+      out.forEach(ia=>{
+        html += `
+          <div class="card">
+            <strong>${ia.name}</strong><br>
+            ${ia.desc}<br><br>
+            <a href="${ia.link}" target="_blank">
+              <button class="btn-main">Ir a la IA</button>
+            </a>
+          </div>`;
+      });
+    }
+
+    document.getElementById("resultsArea").innerHTML = html;
+  }
+
+  function limpiar(){
+    document.getElementById("customNeed").value = "";
+    document.querySelectorAll("input[type='checkbox']").forEach(c=>c.checked=false);
+    document.getElementById("resultsArea").innerHTML = "No hay recomendaciones aún.";
+  }
+</script>
+
+</body>
+</html>
